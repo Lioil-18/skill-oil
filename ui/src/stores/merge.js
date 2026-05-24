@@ -1,11 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-
-function nowStamp() {
-  const n = new Date()
-  const pad = v => String(v).padStart(2, '0')
-  return `VBT_${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}_${pad(n.getHours())}${pad(n.getMinutes())}${pad(n.getSeconds())}`
-}
+import { nowStamp } from '../utils.js'
 
 export const useMergeStore = defineStore('merge', () => {
   const files = ref([])

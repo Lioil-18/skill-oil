@@ -152,6 +152,7 @@ import { CloudUploadOutline, CloseOutline, MenuOutline, CopyOutline, ImageOutlin
 import { useMergeStore } from '../stores/merge.js'
 import { useAppStore } from '../stores/app.js'
 import { debounceMessage, flushAll } from '../utils/debounceMessage.js'
+import { fileName, fmtDateTime, fmtSize, toMSS, fmtTime } from '../utils.js'
 
 const merge = useMergeStore()
 const app = useAppStore()
@@ -230,7 +231,7 @@ const metaRows = computed(() => {
     codec: m.codec_name || '',
     fps: m.fps ? `${m.fps}fps` : '',
     duration: m.duration ? toMSS(m.duration) : '',
-    created: m.created_time ? fmtISO(m.created_time) : '',
+    created: m.created_time ? fmtTime(m.created_time) : '',
     audio: m.has_audio ? (m.audio_codec || '有') : '无',
   }))
 })
@@ -270,7 +271,6 @@ const VIDEO_EXTS = new Set(['mp4','mov','avi','mkv','webm','flv','wmv','m4v','ts
 
 function isVideo(p) { return VIDEO_EXTS.has(p.split('.').pop()?.toLowerCase()) }
 function formatFileObj(fp, fs) { const n=fp.split(/[\\/]/).pop(); return {name:n, path:fp, size:fs||0, duration:'', resolution:''} }
-function fileName(p) { return p.split('\\').pop() || p.split('/').pop() || p }
 function isDedupRemoved(p) {
   if (!merge.dedupRemoved) return false
   if (merge.dedupRemoved instanceof Set) return merge.dedupRemoved.has(p)
@@ -295,28 +295,8 @@ function fileMetaLine(p) {
   else if (tr && !tr.success) parts.push('📝⚠️')
   return parts.join(' · ')
 }
-function fmtDateTime(iso) {
-  if (!iso) return ''
-  try {
-    const d = new Date(iso)
-    const pad = n => String(n).padStart(2, '0')
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-  } catch { return iso }
-}
-function fmtSize(b) { if(!b) return ''; const u=['B','KB','MB','GB']; let i=0,s=b; while(s>=1024&&i<3){s/=1024;i++}; return `${s.toFixed(i===0?0:1)} ${u[i]}` }
-function toMSS(s) { const m=Math.floor(s/60), sec=Math.floor(s%60); return `${m}:${String(sec).padStart(2,'0')}` }
-function fmtISO(iso) {
-  if (!iso) return ''
-  try {
-    const d = new Date(iso)
-    const pad = n => String(n).padStart(2, '0')
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
-  } catch { return iso }
-}
-
 // ── Auto Sort ──
 function _dirOf(p) { const parts = p.replace(/\\/g, '/').split('/'); parts.pop(); return parts.join('/') || '.' }
-function _nameOf(p) { return p.split(/[\\/]/).pop() || '' }
 function _getCreated(p) {
   const m = metaData.value[p]
   if (!m?.created_time) return null
@@ -413,14 +393,14 @@ function _sortGeneral(paths) {
     if (ta != null && tb != null && ta !== tb) return ta - tb
     if (ta != null) return -1
     if (tb != null) return 1
-    return _nameOf(a).localeCompare(_nameOf(b), 'zh-CN')
+    return fileName(a).localeCompare(fileName(b), 'zh-CN')
   })
 }
 
 // Mode 2: 文件名含日期/序号 — 文件名日期优先 → 序号 → 创建时间兜底 → 文件夹分组
 function _sortFilenameDate(paths) {
   return paths.slice().sort((a, b) => {
-    const na = _nameOf(a), nb = _nameOf(b)
+    const na = fileName(a), nb = fileName(b)
     const da = _extractFileDate(na), db = _extractFileDate(nb)
     if (da != null && db != null && da !== db) return da - db
     const sa = _extractSeqNum(na), sb = _extractSeqNum(nb)
@@ -430,7 +410,7 @@ function _sortFilenameDate(paths) {
     const ta = _getCreated(a), tb = _getCreated(b)
     if (ta != null && tb != null && ta !== tb) return ta - tb
     const fa = _dirOf(a), fb = _dirOf(b)
-    return fa.localeCompare(fb) || _nameOf(a).localeCompare(_nameOf(b), 'zh-CN')
+    return fa.localeCompare(fb) || fileName(a).localeCompare(fileName(b), 'zh-CN')
   })
 }
 
@@ -443,7 +423,7 @@ function _sortTimeFirst(paths) {
     if (tb != null) return 1
     const da = _dirOf(a), db = _dirOf(b)
     if (da !== db) return da.localeCompare(db)
-    return _nameOf(a).localeCompare(_nameOf(b), 'zh-CN')
+    return fileName(a).localeCompare(fileName(b), 'zh-CN')
   })
 }
 
@@ -456,7 +436,7 @@ function _sortFolderFirst(paths) {
     if (ta != null && tb != null && ta !== tb) return ta - tb
     if (ta != null) return -1
     if (tb != null) return 1
-    return _nameOf(a).localeCompare(_nameOf(b), 'zh-CN')
+    return fileName(a).localeCompare(fileName(b), 'zh-CN')
   })
 }
 
@@ -465,7 +445,7 @@ function _sortNameOnly(paths) {
   return paths.slice().sort((a, b) => {
     const da = _dirOf(a), db = _dirOf(b)
     if (da !== db) return da.localeCompare(db)
-    return _nameOf(a).localeCompare(_nameOf(b), 'zh-CN')
+    return fileName(a).localeCompare(fileName(b), 'zh-CN')
   })
 }
 

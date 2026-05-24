@@ -25,6 +25,7 @@
 import { ref, h, onMounted } from 'vue'
 import { NDataTable, NButton, NIcon, NSpace, NEmpty, NPopover, NTag, NModal, useMessage, useDialog } from 'naive-ui'
 import { RefreshOutline, VideocamOutline, MusicalNotesOutline, DocumentTextOutline, FolderOpenOutline, CopyOutline, TrashOutline } from '@vicons/ionicons5'
+import { fmtDateTime, fmtSize } from '../utils.js'
 
 const message = useMessage()
 const dialog = useDialog()
@@ -35,19 +36,6 @@ const records = ref([])
 onMounted(() => { onRefresh() })
 
 // ----- helpers -----
-function fmtTime(iso) {
-  if (!iso) return ''
-  const d = new Date(iso)
-  const pad = n => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
-
-function fmtSize(bytes) {
-  if (!bytes || bytes <= 0) return ''
-  return bytes < 1048576 ? (bytes / 1024).toFixed(1) + ' KB'
-    : (bytes / 1048576).toFixed(1) + ' MB'
-}
-
 function outputIcon(type) {
   if (type === 'video') return h(VideocamOutline)
   if (type === 'audio') return h(MusicalNotesOutline)
@@ -160,7 +148,7 @@ const columns = [
   },
   { title: '描述', key: 'description', ellipsis: { tooltip: true }, minWidth: 140 },
   { title: '日期', key: 'created', width: 130, sorter: true,
-    render(row) { return fmtTime(row.created) },
+    render(row) { return fmtDateTime(row.created) },
   },
   {
     title: '状态', key: 'status', width: 60,

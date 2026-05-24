@@ -25,7 +25,7 @@
             <n-space align="center" :size="8">
               <span style="font-size:14px">🎯 推荐模型</span>
               <n-tag type="warning" size="small">{{ recommendedModel.label || recommendedModel.name }}</n-tag>
-              <span style="font-size:12px;color:#999">{{ formatSize(recommendedModel.size_mb) }}</span>
+              <span style="font-size:12px;color:#999">{{ formatSizeMB(recommendedModel.size_mb) }}</span>
             </n-space>
             <n-space :size="6">
               <n-progress
@@ -52,7 +52,7 @@
           <div class="model-info-col">
             <n-space align="center" :size="10">
               <span class="model-name">{{ m.label || m.name }}</span>
-              <span class="model-meta">{{ formatSize(m.size_mb) }} · VRAM ≈{{ m.vram_gb }}GB</span>
+              <span class="model-meta">{{ formatSizeMB(m.size_mb) }} · VRAM ≈{{ m.vram_gb }}GB</span>
               <n-tag v-if="m.is_builtin" type="warning" size="tiny">内置</n-tag>
               <n-tag v-if="m.is_current" type="success" size="tiny">当前使用</n-tag>
               <n-tag v-else-if="m.is_downloaded" type="info" size="tiny">已下载</n-tag>
@@ -108,6 +108,7 @@ import {
   NDrawer, NDrawerContent, NCard, NSpace, NTag, NButton,
   NProgress, NDivider, NAlert, NEmpty, useMessage,
 } from 'naive-ui'
+import { formatSizeMB } from '../utils.js'
 
 const props = defineProps({ show: Boolean })
 const emit = defineEmits(['update:show', 'updated'])
@@ -244,11 +245,6 @@ async function onDelete(name) {
     else { message.error('删除失败') }
   } catch (e) { message.error('删除失败: ' + (e.message || '')) }
   finally { deletingId.value = null }
-}
-
-function formatSize(mb) {
-  if (!mb && mb !== 0) return ''
-  return +mb >= 1000 ? `${(+mb / 1000).toFixed(1)} GB` : `${+mb} MB`
 }
 
 watch(() => props.show, (v) => {

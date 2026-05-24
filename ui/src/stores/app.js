@@ -1,15 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { fmtTime } from '../utils.js'
 
 const STORAGE_KEY = 'vbt_llm_config'
 const LOG_KEY = 'vbt_logs'
 const MAX_LOGS = 500
-
-function _fmtLogTime(ts) {
-  const d = new Date(ts)
-  const pad = n => String(n).padStart(2,'0')
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
-}
 
 function _loadLogs() {
   try {
@@ -238,7 +233,7 @@ export const useAppStore = defineStore('app', () => {
   loadPersistedConfig()
 
   function addLog(msg, type = 'info') {
-    const entry = { time: Date.now(), dateStr: _fmtLogTime(Date.now()), msg, type }
+    const entry = { time: Date.now(), dateStr: fmtTime(Date.now()), msg, type }
     logs.value.push(entry)
     if (logs.value.length > MAX_LOGS) logs.value.shift()
     try { localStorage.setItem(LOG_KEY, JSON.stringify(logs.value.slice(-200))) } catch {}

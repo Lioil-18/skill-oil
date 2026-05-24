@@ -97,6 +97,7 @@ import {
 import {
   SearchOutline, FolderOpenOutline, RefreshOutline, AlertCircleOutline
 } from '@vicons/ionicons5'
+import { fileName } from '../utils.js'
 
 const props = defineProps({
   show: { type: Boolean, default: false }
@@ -247,13 +248,13 @@ async function handleUpdateFileAddress() {
     // MD5 match → update row in-memory
     if (which === 'source') {
       row.source_path      = newPath
-      row.source_name      = filename(newPath)
+      row.source_name      = fileName(newPath)
       row.source_md5       = computedMd5
       row.source_md5_short = computedMd5.slice(0, 8)
       row._sourceExists    = true
     } else {
       row.target_path      = newPath
-      row.target_name      = filename(newPath)
+      row.target_name      = fileName(newPath)
       row.related_md5      = computedMd5
       row._targetExists    = true
     }
@@ -310,8 +311,8 @@ async function doSearch() {
     if (data.ok) {
       rows.value = (data.relations || []).map(r => ({
         ...r,
-        source_name:      filename(r.source_path),
-        target_name:      filename(r.target_path),
+        source_name:      fileName(r.source_path),
+        target_name:      fileName(r.target_path),
         source_md5_short: (r.source_md5 || '').slice(0, 8),
         relation_label:   typeLabel(r.relation_type),
         _sourceExists:    null,
@@ -327,12 +328,6 @@ async function doSearch() {
   } finally {
     loading.value = false
   }
-}
-
-function filename(p) {
-  if (!p) return ''
-  const parts = p.replace(/\\/g, '/').split('/')
-  return parts[parts.length - 1] || p
 }
 
 function typeLabel(t) {

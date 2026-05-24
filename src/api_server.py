@@ -20,6 +20,8 @@ Start:
 
 import argparse
 import json
+import logging
+import logging.handlers
 import os
 import re
 import socket
@@ -39,6 +41,30 @@ else:
     PROJECT_ROOT = Path(__file__).parent.parent  # video-batch-toolkit/
 
 LIB_DIR = PROJECT_ROOT / 'src' / 'lib'
+
+# ── Logging ────────────────────────────────────────────────────────
+LOG_DIR = PROJECT_ROOT / 'logs'
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+_log_fmt = logging.Formatter('[%(asctime)s] [%(levelname)-5s] %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
+
+# File handler: daily rotation, keep 30 days
+_log_file = LOG_DIR / f'api_{datetime.now().strftime("%Y-%m-%d")}.log'
+_file_handler = logging.handlers.TimedRotatingFileHandler(
+    str(LOG_DIR / 'api.log'), when='midnight', interval=1, backupCount=30, encoding='utf-8'
+)
+_file_handler.setFormatter(_log_fmt)
+_file_handler.setLevel(logging.DEBUG)
+
+# Console handler: INFO+ only
+_console_handler = logging.StreamHandler(sys.stdout)
+_console_handler.setFormatter(_log_fmt)
+_console_handler.setLevel(logging.INFO)
+
+logger = logging.getLogger('vbt')
+logger.setLevel(logging.DEBUG)
+logger.addHandler(_file_handler)
+logger.addHandler(_console_handler)
 
 
 def _ffmpeg_bin(name: str) -> str:
@@ -335,7 +361,7 @@ def _ensure_transcription(vp: str):
                 associate_multi(vp, tp, 'text')
                 save_text_content(tp, content, 'transcript', vp)
             except Exception as e:
-                print(f'[DB WARN] save_text_content(transcript-cached) failed: {e}', flush=True)
+                logger.warning('save_text_content(transcript-cached) failed: %s', e)
             return (ap, tp, content[:5000])
         except Exception:
             pass
@@ -358,7 +384,7 @@ def _ensure_transcription(vp: str):
             associate_multi(vp, tp, 'text')
             save_text_content(tp, text_content, 'transcript', vp)
         except Exception as e:
-            print(f'[DB WARN] save_text_content(transcript-fresh) failed: {e}', flush=True)
+            logger.warning('save_text_content(transcript-fresh) failed: %s', e)
         return (ap, tp, text_content[:5000])
     except Exception:
         return (ap, None, None)
@@ -399,8 +425,8 @@ def create_app():
         from flask import Flask, request, jsonify
         from flask_cors import CORS
     except ImportError as e:
-        print(f'[FATAL] Missing dependency: {e}')
-        print('Run: pip install flask flask-cors')
+        logger.critical('Missing dependency: %s', e)
+        logger.critical('Run: pip install flask flask-cors')
         sys.exit(1)
 
     app = Flask(__name__)
@@ -447,6 +473,7 @@ def create_app():
         """Global error handler: catch unhandled exceptions in request threads."""
         import traceback as _tb
         _tb.print_exc()
+        logger.error('Unhandled server error: %s', e, exc_info=True)
         return _api_error(ERR_INTERNAL, f'Unhandled server error: {e}')
 
     # ── Config Validation Helpers ──────────────────────────────────
@@ -845,6 +872,7 @@ def create_app():
     @app.route('/api/env/install-ffmpeg', methods=['POST'])
     def env_install_ffmpeg():
         """Install FFmpeg via bundled install script."""
+        logger.info('Dependency install: ffmpeg requested')
         script = PROJECT_ROOT / 'scripts' / 'install_ffmpeg.ps1'
         if not script.exists():
             return _api_error(ERR_FILE_NOT_FOUND, 'install_ffmpeg.ps1 未找到')
@@ -852,6 +880,7 @@ def create_app():
             ['powershell', '-ExecutionPolicy', 'Bypass', '-File', str(script)],
             timeout=300,
         )
+        logger.info('Dependency install: ffmpeg %s', 'OK' if result['ok'] else 'FAILED')
         return jsonify({
             'ok': result['ok'],
             'stderr': result['stderr'],
@@ -1057,6 +1086,9 @@ def create_app():
             from config_manager import update_section, set_value, get_all
             errors = []
             known_sections = {'llm', 'whisper', 'subtitle', 'api', 'paths', 'gpu', 'merge'}
+            # Log sensitive-key values masked
+            safe_keys = {k: ('***' if any(s in k.lower() for s in ('token', 'key', 'secret', 'password')) else v) for k, v in data.items()}
+            logger.info('Config update: %s', safe_keys)
 
             for key, val in data.items():
                 if key in known_sections and isinstance(val, dict):
@@ -1812,7 +1844,7 @@ def create_app():
                                 model_id,
                                 local_files_only=True,
                             )
-                            print('[PYANNOTE] Loaded from local cache (offline)', flush=True)
+                            logger.info('[PYANNOTE] Loaded from local cache (offline)')
                         except (OSError, ValueError, Exception) as _e:
                             pipeline = None
                             if offline_mode == 'offline':
@@ -1836,7 +1868,7 @@ def create_app():
                                 model_id,
                                 token=hf_token,
                             )
-                            print('[PYANNOTE] Downloaded / loaded with token', flush=True)
+                            logger.info('[PYANNOTE] Downloaded / loaded with token')
                             # Save full pipeline for future offline use
                             save_to = model_dir or str(
                                 Path(os.environ.get('APPDATA', str(Path.home())))
@@ -1844,7 +1876,7 @@ def create_app():
                             )
                             Path(save_to).mkdir(parents=True, exist_ok=True)
                             pipeline.save_pretrained(save_to)
-                            print(f'[PYANNOTE] Pipeline saved to {save_to}', flush=True)
+                            logger.info('[PYANNOTE] Pipeline saved to %s', save_to)
                         except Exception as _dl_err:
                             # Check for gated repo (403)
                             msg = str(_dl_err).lower()
@@ -1891,7 +1923,7 @@ def create_app():
                         role_error = '网络不可用，请检查网络连接后重试。'
                     else:
                         role_error = f'pyannote 加载失败: {err_msg[:120]}'
-                    print(f'[PYANNOTE] {role_error}', flush=True)
+                    logger.warning('[PYANNOTE] %s', role_error)
 
             # Step 4: Build .md content
             tp = str(OUTPUT_DIR / f'{base}.md')
@@ -1940,7 +1972,7 @@ def create_app():
                 save_text_content(tp, full_content, 'transcript', vp)
                 associate_multi(vp, tp, 'text')
             except Exception as e:
-                print(f'[DB WARN] save_text_content(transcribe_text) failed: {e}', flush=True)
+                logger.warning('save_text_content(transcribe_text) failed: %s', e)
 
             # Compute hash & associate
             try:
@@ -2043,6 +2075,7 @@ def create_app():
         files = data.get('files', [])
         if not files or not isinstance(files, list):
             return _api_error(ERR_FILES_REQUIRED, 'files required')
+        logger.info('Dedup detection started: %d files', len(files))
 
         # Gather metadata for each file
         infos = []
@@ -2214,6 +2247,7 @@ def create_app():
                     entries.append(entry)
                 duplicate_groups.append(entries)
 
+        logger.info('Dedup detection completed: %d groups found', len(duplicate_groups))
         return jsonify({
             'ok': True,
             'has_duplicates': len(duplicate_groups) > 0,
@@ -2223,7 +2257,7 @@ def create_app():
     # ================================================================
     #  Merge (Legacy single-directory)
     # ================================================================
-    
+
     # ================================================================
     #  File Hash — compute MD5 & SHA256, persist to data/hashes.json
     # ================================================================
@@ -2234,7 +2268,9 @@ def create_app():
         files = data.get('files', [])
         if not files or not isinstance(files, list):
             return _api_error(ERR_FILES_REQUIRED, 'files required')
+        logger.info('Hash computation: %d files', len(files))
         results = compute_and_store_batch([str(f) for f in files])
+        logger.debug('Hash computation completed: %d results', len(results))
         return jsonify({'ok': True, 'hashes': results})
 
     @app.route('/api/file-hash/<path:filepath>', methods=['GET'])
@@ -2465,7 +2501,7 @@ def create_app():
                 save_text_content(srt_path, transcript, 'subtitle', video_path)
                 associate_multi(video_path, srt_path, 'subtitle')
             except Exception as e:
-                print(f'[DB WARN] save_text_content(subtitle) failed: {e}', flush=True)
+                logger.warning('save_text_content(subtitle) failed: %s', e)
             return jsonify({'ok': True, 'transcript': transcript, 'srt_path': srt_path})
         return jsonify(asr_result)
 
@@ -2500,7 +2536,7 @@ def create_app():
                 save_text_content(opt_path, result['stdout'], 'optimized',
                                   transcript if isinstance(transcript, str) and os.path.isfile(transcript) else None)
             except Exception as e:
-                print(f'[DB WARN] save_text_content(llm_optimize) failed: {e}', flush=True)
+                logger.warning('save_text_content(llm_optimize) failed: %s', e)
                 pass
         return jsonify(result)
 
@@ -2537,7 +2573,7 @@ def create_app():
                 save_text_content(sum_path, result['stdout'], 'summary',
                                   transcript if isinstance(transcript, str) and os.path.isfile(transcript) else None)
             except Exception as e:
-                print(f'[DB WARN] save_text_content(llm_summarize) failed: {e}', flush=True)
+                logger.warning('save_text_content(llm_summarize) failed: %s', e)
                 pass
         return jsonify(result)
 
@@ -2740,6 +2776,7 @@ def create_app():
         data = request.json or {}
         job_id = _job_id()
         _log_req('merge-all', data, f'job={job_id}')
+        logger.info('Merge job created: %s', job_id)
 
         with JOBS_LOCK:
             JOBS[job_id] = {
@@ -3020,6 +3057,7 @@ def create_app():
     def clear_records():
         """Clear user operation records without affecting source files or associations."""
         global RECORDS
+        logger.info('Records: clearing all')
         try:
             sys.path.insert(0, str(PROJECT_ROOT / 'src' / 'lib'))
             from db import get_conn
@@ -3071,6 +3109,7 @@ def _is_hardware_encoder(encoder_id: str) -> bool:
 # ====================================================================
 def _do_merge_all(job_id: str, data: dict):
     """Background thread: execute the full merge pipeline."""
+    logger.info('[Merge:%s] Starting merge pipeline', job_id)
     directories = data.get('directories', [])
     sort_order = data.get('sort_order', None)
     encoder = data.get('encoder', 'libx264')
@@ -3103,6 +3142,7 @@ def _do_merge_all(job_id: str, data: dict):
                     video_files.append(ef)
 
         if not video_files:
+            logger.warning('[Merge:%s] No .mp4 files found in directories', job_id)
             with JOBS_LOCK:
                 JOBS[job_id] = {
                     'status': 'failed', 'ok': False,
@@ -3124,6 +3164,8 @@ def _do_merge_all(job_id: str, data: dict):
                 digits = re.search(r'\d+', name)
                 return (0, int(digits.group()), name.lower()) if digits else (1, 0, name.lower())
             sorted_files = sorted(video_files, key=_natural_key)
+
+        logger.info('[Merge:%s] Gathered %d videos, encoder=%s crf=%d', job_id, len(sorted_files), encoder, crf)
 
         with JOBS_LOCK:
             JOBS[job_id].update({
@@ -3207,7 +3249,8 @@ def _do_merge_all(job_id: str, data: dict):
                 '-movflags', '+faststart', output_path,
             ]
         creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == 'win32' else 0
-        stderr_path = str(OUTPUT_DIR / f'_ffmpeg_err_{job_id}.log')
+        stderr_path = str(LOG_DIR / f'ffmpeg_{job_id}_{datetime.now().strftime("%Y%m%d")}.log')
+        logger.info('[Merge:%s] FFmpeg encoding started, log: %s', job_id, stderr_path)
         with open(stderr_path, 'w') as err_f:
             enc_proc = subprocess.Popen(
                 cmd,
@@ -3249,6 +3292,7 @@ def _do_merge_all(job_id: str, data: dict):
                         break
         if enc_proc.returncode == 0:
             ff_result = {'ok': True, 'stdout': '', 'stderr': '', 'code': 0}
+            logger.info('[Merge:%s] FFmpeg encoding completed successfully', job_id)
         else:
             _kill_tree(enc_proc)
             # Read actual FFmpeg stderr for diagnostics
@@ -3257,12 +3301,12 @@ def _do_merge_all(job_id: str, data: dict):
                 with open(stderr_path, 'r', encoding='utf-8', errors='replace') as ef:
                     ff_stderr = '\n'.join(ef.readlines()[-20:])  # last 20 lines
             except: pass
+            logger.error('[Merge:%s] FFmpeg failed (exit %d), log: %s', job_id, enc_proc.returncode, stderr_path)
             ff_result = {'ok': False, 'stdout': '', 'stderr': f'FFmpeg exit {enc_proc.returncode}:\n{ff_stderr}' if ff_stderr else f'FFmpeg exit code {enc_proc.returncode}', 'code': enc_proc.returncode}
         if not use_unify:
             try: os.remove(concat_path)
             except: pass
-        try: os.remove(stderr_path)
-        except: pass
+        # Keep stderr_path in logs/ for debugging — rotated daily
         JOB_PROCESSES.pop(job_id, None)
 
         # Check if job was aborted externally
@@ -3366,8 +3410,13 @@ def _do_merge_all(job_id: str, data: dict):
                 **result,
                 'created': JOBS[job_id]['created'],
             }
+        if result['ok']:
+            logger.info('[Merge:%s] Completed: %d files -> %s (%.1f MB)', job_id, len(sorted_files), output_path, result.get('output_size_mb', 0))
+        else:
+            logger.error('[Merge:%s] Failed: %s', job_id, result.get('stderr', 'unknown'))
 
     except Exception as e:
+        logger.error('[Merge:%s] Exception: %s', job_id, e, exc_info=True)
         traceback.print_exc()
         JOB_PROCESSES.pop(job_id, None)
         with JOBS_LOCK:
@@ -3392,9 +3441,9 @@ if __name__ == '__main__':
     # CLI port overrides config.yaml value
     app.config['PORT'] = args.port
 
-    print(f'[API] Video Batch Toolkit API Server')
-    print(f'[API] Project: {PROJECT_ROOT}')
-    print(f'[API] Listening on http://{args.host}:{args.port}')
+    logger.info('Video Batch Toolkit API Server starting')
+    logger.info('Project: %s', PROJECT_ROOT)
+    logger.info('Listening on http://%s:%s', args.host, args.port)
     init_cache()
     # P1-6: clean stale dedup cache entries on startup
     try:
@@ -3403,37 +3452,37 @@ if __name__ == '__main__':
         if stats['total'] > 0:
             removed = flush_stale()
             if removed:
-                print(f'[API] Dedup cleanup: removed {removed} stale entries')
+                logger.info('Dedup cleanup: removed %d stale entries', removed)
             else:
-                print(f'[API] Dedup cache OK ({stats["total"]} entries, no stale)')
+                logger.info('Dedup cache OK (%d entries, no stale)', stats['total'])
     except Exception as e:
-        print(f'[API] Dedup cleanup skipped: {e}')
+        logger.warning('Dedup cleanup skipped: %s', e)
     # P1-8: warn about stale text_content references on startup
     try:
         from lib.hash_store import validate_text_content
         tc = validate_text_content()
         if tc['stale'] > 0:
-            print(f'[API] Text content: {tc["stale"]} stale references found (out of {tc["total"]})')
+            logger.info('Text content: %d stale references found (out of %d)', tc['stale'], tc['total'])
         elif tc['total'] > 0:
-            print(f'[API] Text content: all {tc["total"]} references valid')
+            logger.info('Text content: all %d references valid', tc['total'])
     except Exception as e:
-        print(f'[API] Text content validation skipped: {e}')
+        logger.warning('Text content validation skipped: %s', e)
     # P1-11: clean stale file_relations and metadata on startup
     try:
         from lib.hash_store import flush_stale_relations
         rel_removed = flush_stale_relations()
         if rel_removed:
-            print(f'[API] File relations cleanup: removed {rel_removed} stale entries')
+            logger.info('File relations cleanup: removed %d stale entries', rel_removed)
     except Exception as e:
-        print(f'[API] File relations cleanup skipped: {e}')
+        logger.warning('File relations cleanup skipped: %s', e)
     try:
         from lib.meta_bindings import flush_stale_metadata
         meta_removed = flush_stale_metadata()
         if meta_removed:
-            print(f'[API] Metadata cleanup: removed {meta_removed} stale entries')
+            logger.info('Metadata cleanup: removed %d stale entries', meta_removed)
     except Exception as e:
-        print(f'[API] Metadata cleanup skipped: {e}')
-    # P2-PortLock: pre-flight port check (防止多进程抢占同一端口)
+        logger.warning('Metadata cleanup skipped: %s', e)
+    # P2-PortLock: pre-flight port check
     _port_checker = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
         if sys.platform == 'win32':
@@ -3442,9 +3491,9 @@ if __name__ == '__main__':
         _port_checker.close()
     except OSError:
         _port_checker.close()
-        print(f'[API] FATAL: Port {args.port} is already in use. Is another instance running?')
-        print(f'[API] If this is a stale process, kill it first with:')
-        print(f'[API]   Stop-Process -Name python -Force  (or killall python3)')
+        logger.critical('Port %d is already in use. Is another instance running?', args.port)
+        logger.critical('If this is a stale process, kill it first with:')
+        logger.critical('  Stop-Process -Name python -Force  (or killall python3)')
         sys.exit(1)
 
     app.run(host=args.host, port=args.port, debug=False, threaded=True)

@@ -13,10 +13,10 @@
       "Bash(python src/api_server.py --port 15999 --host 127.0.0.1)",
       "Bash(echo \"Server PID: $!\")",
       "Bash(curl -s http://127.0.0.1:15999/api/health)",
-      "PowerShell(netstat *)"
+      "PowerShell(netstat *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Write-Host \"=== Clean start ===\" -ForegroundColor Cyan; C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\\\\start.ps1 -Gui)",
+      "PowerShell(C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\\\\start.ps1 -Gui)"
     ]
-  },
-  "hooks": {
-    "Stop": []
   }
 }

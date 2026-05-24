@@ -45,7 +45,7 @@
             <span class="wm-name">{{ m.label || m.name }}</span>
             <n-tag v-if="m.is_builtin" type="warning" size="tiny">内置</n-tag>
             <n-tag v-if="m.is_downloaded" type="success" size="tiny">已下载</n-tag>
-            <span class="wm-meta">{{ formatSize(m.size_mb) }} · VRAM ~{{ m.vram_gb }}GB</span>
+            <span class="wm-meta">{{ formatSizeMB(m.size_mb) }} · VRAM ~{{ m.vram_gb }}GB</span>
             <span class="wm-desc">{{ modelDetailDescriptions[m.name] || '' }}</span>
           </div>
           <n-space :size="6">
@@ -125,6 +125,7 @@ import {
   NModal, NCard, NButton, NSpace, NTag, NInput, NInputGroup, NSelect,
   NProgress, NDivider, NAlert, NEmpty, NText, useMessage
 } from 'naive-ui'
+import { formatSizeMB } from '../utils.js'
 
 const emit = defineEmits(['done'])
 const message = useMessage()
@@ -151,8 +152,6 @@ const modelDetailDescriptions = {
   turbo: '默认选项，长视频批量处理，兼顾速度与质量',
   'large-v3': '准确率天花板，支持多语言、方言、超长音频',
 }
-
-function formatSize(mb) { return mb >= 1000 ? `${(mb / 1000).toFixed(1)}GB` : `${mb}MB` }
 
 // ── System Dependencies ──
 const envItems = ref([])

@@ -16,7 +16,9 @@
       "PowerShell(netstat *)",
       "PowerShell(Get-Content *)",
       "PowerShell(Write-Host \"=== Clean start ===\" -ForegroundColor Cyan; C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\\\\start.ps1 -Gui)",
-      "PowerShell(C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\\\\start.ps1 -Gui)"
+      "PowerShell(C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\\\\start.ps1 -Gui)",
+      "PowerShell(gh repo *)",
+      "PowerShell(Get-Item *)"
     ]
   }
 }

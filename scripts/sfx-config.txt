@@ -1,0 +1,7 @@
+;!@Install@!UTF-8!
+Title="Video Batch Toolkit v2.0.0 Setup"
+BeginPrompt="Install Video Batch Toolkit v2.0.0 to your computer?"
+RunProgram="启动VBT.bat"
+ExtractDialogText="Choose where to install Video Batch Toolkit"
+GUIFlags="8+32+64"
+;!@InstallEnd@!

@@ -1,0 +1,78 @@
+# Video Batch Toolkit - 配置文件
+# 复制为 config.yaml 并修改
+
+# ===== 视频处理 =====
+video:
+  # 合并输出格式
+  encoder: "libx265"          # libx264 | libx265 | hevc_nvenc | hevc_amf
+  crf: 23                     # CRF 值 (0-51, 越低质量越高)
+  preset: "slow"              # ultrafast | superfast | veryfast | faster | fast | medium | slow | slower | veryslow
+  pixel_format: "yuv420p"
+  faststart: true             # 开启 movflags +faststart
+
+  # 统一转码参数
+  unify:
+    width: 1920
+    height: 1080
+    fps: 30
+    video_encoder: "libx264"
+    video_crf: 18
+    video_preset: "medium"
+    audio_encoder: "aac"
+    audio_bitrate: "192k"
+    audio_sample_rate: 48000
+    audio_channels: 2
+
+  # GPU 加速编码（可选，需驱动支持）
+  encoder_hw: ""              # NVENC: hevc_nvenc | AMF: hevc_amf | QSV: hevc_qsv
+                              # 留空则使用 CPU (libx265/libx264)
+
+# ===== 智能裁切 =====
+trim:
+  ssim_threshold: 0.95        # SSIM 相似度阈值 (0-1)
+  black_luminance: 16         # 黑屏亮度阈值 (0-255)
+  min_segment_seconds: 2.0    # 最短有效片段（秒）
+
+# ===== 语音识别 =====
+subtitle:
+  model: "medium"             # tiny | base | small | medium | large-v3
+  device: "cpu"               # cpu | cuda
+  compute_type: "int8"        # float16 | int8 | int8_float16
+  language: "zh"              # 识别语言
+  beam_size: 5                # beam search 大小
+  hf_token: ""                # HuggingFace token (pyannote.audio 需要)
+
+# ===== LLM 配置 =====
+llm:
+  provider: "openai"          # openai | deepseek | zhipu | qwen | moonshot | local
+  api_key: ""                 # API Key（不填则 LLM 功能不可用）
+  api_base: ""                # API Base URL（留空使用默认）
+  model: "gpt-4o"             # 模型名称
+  temperature: 0.7
+  max_tokens: 4096
+  timeout: 120                # 请求超时（秒）
+
+# ===== OCR =====
+ocr:
+  lang: "ch"                  # 识别语言
+  use_angle_cls: true         # 文本方向检测
+
+# ===== API 服务 =====
+api:
+  host: "127.0.0.1"
+  port: 5000
+
+# ===== 日志 =====
+logging:
+  level: "INFO"               # DEBUG | INFO | WARN | ERROR
+  dir: "logs"
+  max_days: 30                # 日志保留天数
+
+# ===== 路径 =====
+paths:
+  ffmpeg: ""                  # FFmpeg 可执行文件路径（留空则使用 PATH）
+  ffprobe: ""                 # FFprobe 可执行文件路径（留空则使用 PATH）
+  python: ""                  # Python 可执行文件路径（留空则使用 PATH）
+  whisper_models: "models/whisper"  # Whisper 模型缓存目录
+  output: "output"            # 默认输出目录
+  temp: "temp"                # 临时文件目录

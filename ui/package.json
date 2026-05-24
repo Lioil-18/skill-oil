@@ -1,0 +1,101 @@
+{
+    "name":  "video-batch-toolkit-ui",
+    "version":  "3.0.3",
+    "description":  "Video Batch Toolkit \u2014 Electron + Vue 3 Frontend",
+    "main":  "electron/main.js",
+    "scripts":  {
+                    "dev":  "concurrently \"vite\" \"wait-on http://localhost:5173 \\u0026\\u0026 electron .\"",
+                    "build":  "vite build",
+                    "preview":  "vite preview",
+                    "dist:nsis":  "electron-builder --win"
+                },
+    "dependencies":  {
+                         "@vicons/ionicons5":  "^0.13.0",
+                         "naive-ui":  "^2.38.0",
+                         "pinia":  "^2.1.0",
+                         "vue":  "^3.4.0"
+                     },
+    "build":  {
+                  "appId":  "com.qclaw.video-batch-toolkit",
+                  "productName":  "Video Batch Toolkit",
+                  "artifactName":  "${productName}-v${version}-${os}-${arch}.${ext}",
+                  "directories":  {
+                                      "output":  "../release/v${version}"
+                                  },
+                  "files":  [
+                                "dist/**/*",
+                                "electron/**/*",
+                                "package.json",
+                                "!node_modules/node-record-lpcm16/**"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "../backend/dist/api_server",
+                                             "to":  "backend/api_server"
+                                         },
+                                         {
+                                             "from":  "../src",
+                                             "to":  "src"
+                                         },
+                                         {
+                                             "from":  "../tools/ffmpeg/bin/ffmpeg.exe",
+                                             "to":  "tools/ffmpeg/bin/ffmpeg.exe"
+                                         },
+                                         {
+                                             "from":  "../tools/ffmpeg/bin/ffprobe.exe",
+                                             "to":  "tools/ffprobe.exe"
+                                         },
+                                         {
+                                             "from":  "../prompts",
+                                             "to":  "prompts"
+                                         },
+                                         {
+                                             "from":  "../scripts/install_deps.ps1",
+                                             "to":  "scripts/install_deps.ps1"
+                                         },
+                                         {
+                                             "from":  "../scripts/install_ffmpeg.ps1",
+                                             "to":  "scripts/install_ffmpeg.ps1"
+                                         },
+                                         {
+                                             "from":  "../requirements.txt",
+                                             "to":  "requirements.txt"
+                                         },
+                                         {
+                                             "from":  "../config.yaml.example",
+                                             "to":  "config.yaml.example"
+                                         }
+                                     ],
+                  "nsis":  {
+                               "oneClick":  false,
+                               "perMachine":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "installerIcon":  "../release/VBT.ico",
+                               "uninstallerIcon":  "../release/VBT.ico",
+                               "installerHeaderIcon":  "../release/VBT.ico",
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "Video Batch Toolkit",
+                               "installerSidebar":  null,
+                               "deleteAppDataOnUninstall":  false,
+                               "unicode":  true,
+                               "differentialPackage":  false
+                           },
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ],
+                              "icon":  "../release/VBT.ico",
+                              "signAndEditExecutable":  false
+                          }
+              },
+    "devDependencies":  {
+                            "@vitejs/plugin-vue":  "^5.0.0",
+                            "concurrently":  "^8.2.0",
+                            "electron":  "^28.0.0",
+                            "electron-builder":  "^26.8.1",
+                            "sass":  "^1.70.0",
+                            "vite":  "^5.0.0",
+                            "wait-on":  "^7.2.0"
+                        }
+}

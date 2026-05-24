@@ -1,0 +1,73 @@
+# Video Batch Toolkit Release CI
+# Triggered on tag push: v*
+# Produces: portable .zip + installer .exe
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Install dependencies
+        run: |
+          cd ui && npm ci && cd ..
+          pip install -r requirements.txt
+
+      - name: Build frontend
+        run: cd ui && npm run build && cd ..
+
+      - name: Build portable package
+        shell: powershell
+        run: |
+          $ver = "${{ github.ref_name }}" -replace '^v',''
+          .\scripts\build_portable.ps1 -Version $ver
+
+      - name: Build NSIS installer
+        run: |
+          $ver = "${{ github.ref_name }}" -replace '^v',''
+          mkdir release -Force
+          makensis /DVERSION=$ver .\scripts\installer.nsi
+
+      - name: Generate SHA256 checksums
+        shell: powershell
+        run: |
+          Get-ChildItem release\*.* | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$h  $($_.Name)" | Out-File -Append release\SHA256SUMS.txt -Encoding utf8
+          }
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/VBT-portable-*.zip
+            release/VBT-Setup-*.exe
+            release/SHA256SUMS.txt
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

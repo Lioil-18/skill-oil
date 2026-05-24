@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(npx vite *)",
+      "Bash(node --check \"ui/electron/main.js\")",
+      "PowerShell(python -c \"import pytest; print\\(pytest.__version__\\)\" 2>&1; python -c \"import requests; print\\('requests ok'\\)\" 2>&1)",
+      "PowerShell(pip install *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\36434\\\\.claude\\\\projects\\\\video-batch-toolkit\" -Depth 0)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Stop-Process *)",
+      "Bash(python src/api_server.py --port 15999 --host 127.0.0.1)",
+      "Bash(echo \"Server PID: $!\")",
+      "Bash(curl -s http://127.0.0.1:15999/api/health)",
+      "PowerShell(netstat *)"
+    ]
+  },
+  "hooks": {
+    "Stop": []
+  }
+}

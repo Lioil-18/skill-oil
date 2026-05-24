@@ -1,0 +1,987 @@
+[
+  {
+    "id": "c9d481c95497",
+    "created": "2026-05-20T05:21:00.517325",
+    "task_type": "audio-extract",
+    "description": "音频提取: 4 成功, 0 失败",
+    "sources": [],
+    "outputs": [
+      {
+        "name": "3.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\3.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "4.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\4.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "7.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\7.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "8.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\8.mp3",
+        "type": "audio"
+      }
+    ],
+    "input_count": 4,
+    "status": "completed"
+  },
+  {
+    "id": "1ba7992d4211",
+    "created": "2026-05-20T04:42:23.230099",
+    "task_type": "merge",
+    "description": "合并 3 个视频 → VBT_20260520_043358.mp4",
+    "input_count": 3,
+    "sources": [
+      {
+        "name": "21.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\21.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "22(1).mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\22(1).mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "23.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\23.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260520_043358.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260520_043358.mp4",
+        "type": "video",
+        "size": 78478060,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "def59c97b4a2",
+    "created": "2026-05-20T02:12:36.063558",
+    "task_type": "merge",
+    "description": "合并 3 个视频 → VBT_20260520_011801.mp4",
+    "input_count": 3,
+    "sources": [
+      {
+        "name": "44.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\44.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "45(1).mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\45(1).mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "46.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\46.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260520_011801.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260520_011801.mp4",
+        "type": "video",
+        "size": 1666718748,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "8fb7ba14f664",
+    "created": "2026-05-20T00:56:09.965377",
+    "task_type": "audio-extract",
+    "description": "音频提取: 6 成功, 0 失败",
+    "sources": [],
+    "outputs": [
+      {
+        "name": "废土玫瑰02.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰02.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03(1).m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03(1).m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04(1).m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04(1).m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰05.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰05.m4a",
+        "type": "audio"
+      }
+    ],
+    "input_count": 6,
+    "status": "completed"
+  },
+  {
+    "id": "183f05d91ad1",
+    "created": "2026-05-19T22:36:07.210109",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_222339.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_222339.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_222339.mp4",
+        "type": "video",
+        "size": 727489696,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "e0affc3dfa8c",
+    "created": "2026-05-19T19:29:16.896110",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_190527.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_190527.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_190527.mp4",
+        "type": "video",
+        "size": 727475396,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "f8cdb764f302",
+    "created": "2026-05-19T19:23:51.643475",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_190202.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_190202.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_190202.mp4",
+        "type": "video",
+        "size": 727483892,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "ad704fc092f5",
+    "created": "2026-05-19T18:29:32.276445",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_180622.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_180622.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_180622.mp4",
+        "type": "video",
+        "size": 727491312,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "6439d05c24a3",
+    "created": "2026-05-19T14:22:05.202089",
+    "task_type": "merge",
+    "description": "合并 5 个视频 → VBT_20260519_140908.mp4",
+    "input_count": 5,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰06.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰06.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_140908.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_140908.mp4",
+        "type": "video",
+        "size": 951170348,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "22b4a701a0d2",
+    "created": "2026-05-19T13:41:05.659537",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_131302.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_131302.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_131302.mp4",
+        "type": "video",
+        "size": 727413184,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "a93cad9c2732",
+    "created": "2026-05-19T13:38:47.427107",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_131302.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_131302.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_131302.mp4",
+        "type": "video",
+        "size": 625475632,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "cbb0c311373f",
+    "created": "2026-05-19T12:31:44.372791",
+    "task_type": "audio-extract",
+    "description": "音频提取: 6 成功, 0 失败",
+    "sources": [],
+    "outputs": [
+      {
+        "name": "废土玫瑰02.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰02.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03(1).m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03(1).m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04(1).m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04(1).m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰05.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰05.m4a",
+        "type": "audio"
+      }
+    ],
+    "input_count": 6,
+    "status": "completed"
+  },
+  {
+    "id": "fe3c7103dfd5",
+    "created": "2026-05-19T11:50:19.347957",
+    "task_type": "ai-sort",
+    "description": "AI排序: 6 个文件|  audio:6→transcribe:6→llm:ok",
+    "sources": [
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "废土玫瑰04.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04.mp4",
+        "type": "video"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "type": "video"
+      },
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "type": "video"
+      },
+      {
+        "name": "废土玫瑰03.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03.mp4",
+        "type": "video"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "type": "video"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "type": "video"
+      }
+    ],
+    "input_count": 6,
+    "status": "completed",
+    "mode": "content",
+    "phases": [
+      "audio:6",
+      "transcribe:6",
+      "llm:ok"
+    ],
+    "audio_errors": [],
+    "text_errors": []
+  },
+  {
+    "id": "9a0a6a319c1e",
+    "created": "2026-05-19T11:37:12.315264",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_110159.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_110159.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_110159.mp4",
+        "type": "video",
+        "size": 558891056,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "1a9cfc3b7157",
+    "created": "2026-05-19T05:51:47.687280",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_052327.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_052327.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_052327.mp4",
+        "type": "video",
+        "size": 727471568,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "e76b6b873bdf",
+    "created": "2026-05-19T05:25:02.069264",
+    "task_type": "audio-extract",
+    "description": "音频提取: 6 成功, 0 失败",
+    "outputs": [
+      {
+        "name": "废土玫瑰02.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰02.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03(1).mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03(1).mp3",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰03.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰03.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04(1).mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04(1).mp3",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰04.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰04.mp3",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰05.mp3",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰05.mp3",
+        "type": "audio"
+      }
+    ],
+    "input_count": 6,
+    "status": "completed"
+  },
+  {
+    "id": "f73c772549fd",
+    "created": "2026-05-19T05:10:27.492868",
+    "task_type": "merge",
+    "description": "合并 3 个视频 → VBT_20260519_045701.mp4",
+    "input_count": 3,
+    "sources": [
+      {
+        "name": "废土玫瑰10.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰10.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰12.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰12.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰14.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰14.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_045701.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_045701.mp4",
+        "type": "video",
+        "size": 100082046,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "dc96559c5d80",
+    "created": "2026-05-19T05:10:11.258988",
+    "task_type": "audio-extract",
+    "description": "音频提取: 4 成功, 0 失败",
+    "outputs": [
+      {
+        "name": "废土玫瑰10.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰10.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰12.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰12.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰12 - 副本.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰12 - 副本.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "废土玫瑰14.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\废土玫瑰14.m4a",
+        "type": "audio"
+      }
+    ],
+    "input_count": 4,
+    "status": "completed"
+  },
+  {
+    "id": "164649e6e679",
+    "created": "2026-05-19T04:48:04.881976",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → VBT_20260519_043307.mp4",
+    "input_count": 4,
+    "sources": [
+      {
+        "name": "废土玫瑰02.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰02.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰03(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰03(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰04(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰04(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      },
+      {
+        "name": "废土玫瑰05.mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰05.mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260519_043307.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260519_043307.mp4",
+        "type": "video",
+        "size": 727478304,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "15845feaa7a7",
+    "created": "2026-05-19T01:56:43.321642",
+    "task_type": "audio-extract",
+    "description": "音频提取: 5 成功, 0 失败",
+    "outputs": [
+      {
+        "name": "2.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\2.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "3.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\3.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "9.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\9.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "12.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\12.m4a",
+        "type": "audio"
+      },
+      {
+        "name": "14.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\14.m4a",
+        "type": "audio"
+      }
+    ],
+    "input_count": 5,
+    "status": "completed"
+  },
+  {
+    "id": "37143c467f76",
+    "created": "2026-05-18T19:59:06.938466",
+    "task_type": "text-transcribe",
+    "description": "语音转文字: 1 成功, 0 失败 (含时间戳, 角色识别)",
+    "outputs": [
+      {
+        "name": "1.md",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\1.md",
+        "type": "text"
+      }
+    ],
+    "input_count": 1,
+    "status": "completed"
+  },
+  {
+    "id": "1e1fe7071053",
+    "created": "2026-05-18T19:57:23.576737",
+    "task_type": "audio-extract",
+    "description": "音频提取: 1 成功, 0 失败",
+    "outputs": [
+      {
+        "name": "1.m4a",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\1.m4a",
+        "type": "audio"
+      }
+    ],
+    "input_count": 1,
+    "status": "completed"
+  },
+  {
+    "id": "048f27c341b0",
+    "created": "2026-05-18T18:32:38.282349",
+    "task_type": "merge",
+    "description": "合并 2 个视频 → VBT_20260518_182744.mp4",
+    "input_count": 2,
+    "sources": [
+      {
+        "name": "6.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\6.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "7.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\7.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260518_182744.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260518_182744.mp4",
+        "type": "video",
+        "size": 90244485,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "6ed8305642b5",
+    "created": "2026-05-18T14:37:48.673015",
+    "task_type": "merge",
+    "description": "合并 3 个视频 → VBT_20260518_134021.mp4",
+    "input_count": 3,
+    "sources": [
+      {
+        "name": "7.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\7.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "8.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\8.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "废土玫瑰01(1).mp4",
+        "path": "D:\\短剧样例\\成片 1080p\\废土玫瑰01(1).mp4",
+        "folder": "D:\\短剧样例\\成片 1080p"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260518_134021.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260518_134021.mp4",
+        "type": "video",
+        "size": 15877983,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "ad8154308fc9",
+    "created": "2026-05-18T13:57:15.888313",
+    "task_type": "merge",
+    "description": "合并 2 个视频 → VBT_20260518_134021.mp4",
+    "input_count": 2,
+    "sources": [
+      {
+        "name": "7.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\7.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      },
+      {
+        "name": "8.mp4",
+        "path": "D:\\短剧样例\\41000126333-错认红尘悔终身\\8.mp4",
+        "folder": "D:\\短剧样例\\41000126333-错认红尘悔终身"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "VBT_20260518_134021.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260518_134021.mp4",
+        "type": "video",
+        "size": 78589164,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "b5365da3eeaf",
+    "created": "2026-05-18T07:43:49.855380",
+    "task_type": "merge",
+    "description": "合并 5 个视频 → VBT_20260518_072740.mp4",
+    "input_count": 5,
+    "outputs": [
+      {
+        "name": "VBT_20260518_072740.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260518_072740.mp4",
+        "type": "video",
+        "size": 189978180,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "91b7b341d631",
+    "created": "2026-05-18T06:48:43.020018",
+    "task_type": "merge",
+    "description": "合并 2 个视频 → VBT_20260518_064321.mp4",
+    "input_count": 2,
+    "outputs": [
+      {
+        "name": "VBT_20260518_064321.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\VBT_20260518_064321.mp4",
+        "type": "video",
+        "size": 94709910,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "f12290e5335b",
+    "created": "2026-05-18T06:31:59.292808",
+    "task_type": "merge",
+    "description": "合并 2 个视频 → merged_output.mp4",
+    "input_count": 2,
+    "outputs": [
+      {
+        "name": "merged_output.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\merged_output.mp4",
+        "type": "video",
+        "size": 86003693,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "d47fc602c14c",
+    "created": "2026-05-18T06:05:58.596717",
+    "task_type": "merge",
+    "description": "合并 4 个视频 → merged_output.mp4",
+    "input_count": 4,
+    "outputs": [
+      {
+        "name": "merged_output.mp4",
+        "path": "C:\\Users\\36434\\Desktop\\VBT_Output\\merged_output.mp4",
+        "type": "video",
+        "size": 155735191,
+        "exists": true
+      }
+    ],
+    "status": "completed"
+  }
+]

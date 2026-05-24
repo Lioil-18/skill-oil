@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Electron
+dist/
+release/
+
+# FFmpeg Tools
+tools/ffmpeg.exe
+tools/ffprobe.exe
+tools/*.exe
+
+# Output & Temp
+output/
+temp/
+logs/
+
+# Environment
+.env
+.env.local
+*.log
+
+# Whisper Models
+models/whisper/
+
+# State files
+state.json
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Config
+config.yaml
+
+# 自动生成/缓存/构建产物
+node_modules/
+build/
+dist/
+logs/
+output/
+workspace/
+test_videos/
+data.backup.*
+*.log
+*.bak
+
+# 历史报告/临时文件
+*-report.md
+merge-records-fix_*.md
+review-*.md
+p1-*.md
+p2-*.md
+m*-done-report.md
+M4-*.md
+
+# 大型模型/测试数据
+models/
+test_videos/
